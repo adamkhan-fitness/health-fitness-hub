@@ -1,1 +1,16 @@
-# health-fitness-hub
+# Health & Fitness Hub
+
+A mobile-first static fitness companion for a home-based, low-impact kettlebell programme.
+
+## Included
+- Alternating full-body Workouts A and B
+- Exercise library with technique cues and video-search links
+- Session log and optional weight/waist entries
+- Knee-conscious progression and safety guidance
+- Installable/offline-ready PWA shell
+
+## Privacy and data
+The app contains no personal health details. Progress entries are stored in the browser's local storage on the device used. They are **not** synced to Notion or other devices. Notion remains the canonical cloud-based Life OS tracker.
+
+## Deployment
+This repository is private. GitHub Pages availability depends on the GitHub plan and repository settings. If Pages is unavailable for a private repository, use a supported static host connected to this repository. Do not publish private health data in this repository.
