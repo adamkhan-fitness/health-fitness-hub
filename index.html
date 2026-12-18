@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b2d"><meta name="description" content="A simple, knee-conscious strength and fitness hub.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css"><title>Health & Fitness Hub</title>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">H</span><span>HEALTH<span class="muted">&</span>FITNESS</span></a><span class="top-tag">YOUR TRAINING SPACE</span></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">THE CONSISTENCY PROJECT</div>
+<h1>Build strength.<br><em>Lose fat. Move better.</em></h1>
+<p>A practical home-training plan built around your kettlebell, steady progression and joint-friendly movement.</p>
+<div class="hero-meta"><span><b>16 kg</b> kettlebell</span><span><b>3×</b> weekly</span><span><b>A / B</b> full body</span></div>
+</section>
+<section class="stats-grid" aria-label="Programme overview">
+<div class="stat"><span class="stat-label">WEEKLY TARGET</span><strong>3 sessions</strong><small>Alternate A and B</small></div>
+<div class="stat"><span class="stat-label">EQUIPMENT</span><strong>One KB</strong><small>16 kg + sturdy support</small></div>
+<div class="stat"><span class="stat-label">APPROACH</span><strong>Low impact</strong><small>Controlled repetitions</small></div>
+</section>
+<nav class="tabs" aria-label="Main sections"><button class="tab active" data-tab="training">Training</button><button class="tab" data-tab="library">Exercise library</button><button class="tab" data-tab="progress">Progress</button><button class="tab" data-tab="guide">Guidance</button></nav>
+<section id="training" class="panel active">
+<div class="section-head"><div><div class="eyebrow">YOUR WEEK</div><h2>Training plan</h2></div><span class="pill">3 days · full body</span></div>
+<div class="week-strip"><div><b>MON</b><span>Workout A</span></div><div><b>WED</b><span>Workout B</span></div><div><b>FRI</b><span>Workout A</span></div></div>
+<p class="hint">Next week, switch the order: B / A / B. Leave a rest day between sessions where possible.</p>
+<div class="workout-card">
+<div class="workout-title"><div><span class="workout-label">SESSION 01</span><h3>Workout A</h3><p>Hinge · push · pull · core</p></div><span class="workout-icon">A</span></div>
+<div id="workout-a"></div><button class="primary start-session" data-workout="a">Start Workout A</button>
+</div>
+<div class="workout-card">
+<div class="workout-title"><div><span class="workout-label">SESSION 02</span><h3>Workout B</h3><p>Posterior chain · push · stability</p></div><span class="workout-icon alt">B</span></div>
+<div id="workout-b"></div><button class="primary start-session" data-workout="b">Start Workout B</button>
+</div>
+<div class="warmup"><strong>Before every session · 5–7 minutes</strong><p>Easy marching on the spot, shoulder circles, hip hinges without weight, gentle glute bridges and a few comfortable practice reps. Keep everything pain-free.</p></div>
+</section>
+<section id="library" class="panel">
+<div class="section-head"><div><div class="eyebrow">MOVE WELL</div><h2>Exercise library</h2></div></div>
+<p class="hint">Tap a movement for technique cues and a video demonstration search.</p><div id="library-list" class="library-list"></div>
+</section>
+<section id="progress" class="panel">
+<div class="section-head"><div><div class="eyebrow">SHOW UP, LOG IT</div><h2>Progress tracker</h2></div></div>
+<div class="progress-callout"><strong>Your consistency is the first metric.</strong><p>Record completed sessions and optional body measurements. This tracker saves on this device/browser only; it does not sync to Notion.</p></div>
+<div class="progress-stats"><div><span>SESSIONS LOGGED</span><strong id="session-count">0</strong></div><div><span>THIS WEEK</span><strong id="week-count">0 / 3</strong></div></div>
+<form id="log-form" class="log-form">
+<label>Session completed<select id="log-workout"><option value="A">Workout A</option><option value="B">Workout B</option></select></label>
+<label>Date<input id="log-date" type="date" required></label>
+<label>How did it feel?<select id="log-feel"><option>Good</option><option>Okay</option><option>Hard</option></select></label>
+<label>Notes (optional)<textarea id="log-notes" rows="2" placeholder="Reps, energy, adjustments…"></textarea></label>
+<button class="primary" type="submit">Save session</button>
+</form>
+<div class="measure-grid"><label>Weight (kg)<input id="weight-input" type="number" step=".1" min="1" placeholder="Optional"></label><label>Waist (cm)<input id="waist-input" type="number" step=".1" min="1" placeholder="Optional"></label><button id="save-measure" class="secondary">Save measurement</button></div>
+<div class="section-head compact"><h3>Recent activity</h3><button id="clear-logs" class="text-button">Clear logs</button></div><div id="log-list" class="log-list"></div>
+</section>
+<section id="guide" class="panel">
+<div class="section-head"><div><div class="eyebrow">SMART TRAINING</div><h2>Rules to progress</h2></div></div>
+<div class="guide-list">
+<article><span>01</span><div><h3>Leave reps in reserve</h3><p>Finish most sets feeling you could do another 2–3 clean reps. Never grind or sacrifice form.</p></div></article>
+<article><span>02</span><div><h3>Progress gradually</h3><p>First improve control and range, then add repetitions within the range. Once every set reaches the top comfortably, consider a harder variation or extra set.</p></div></article>
+<article><span>03</span><div><h3>Respect your knees</h3><p>Use a comfortable range. Skip chair sit-to-stands if they cause discomfort. Stop any movement that causes sharp, worsening or persistent pain.</p></div></article>
+<article><span>04</span><div><h3>Keep conditioning gentle</h3><p>Start with easy walking or low-impact marching for 10–20 minutes, building gradually as tolerated.</p></div></article>
+<article><span>05</span><div><h3>Eat to support the goal</h3><p>Prioritise protein at meals, plenty of vegetables, hydration and a sustainable calorie deficit. Choose halal foods that suit your routine.</p></div></article>
+</div>
+<div class="warning"><strong>Safety note</strong><p>This is general fitness guidance, not a medical assessment. With existing knee concerns, get tailored advice from a qualified clinician or physiotherapist if unsure. Do not train through pain.</p></div>
+</section>
+<footer><span>HEALTH & FITNESS HUB</span><span>Consistency over perfection.</span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
