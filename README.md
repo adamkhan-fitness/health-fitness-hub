@@ -14,3 +14,5 @@ The app contains no personal health details. Progress entries are stored in the 
 
 ## Deployment
 This repository is private. GitHub Pages availability depends on the GitHub plan and repository settings. If Pages is unavailable for a private repository, use a supported static host connected to this repository. Do not publish private health data in this repository.
+
+
