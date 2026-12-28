@@ -51,6 +51,7 @@
 <button class="primary" type="submit">Save session</button>
 </form>
 <div class="measure-grid"><label>Weight (kg)<input id="weight-input" type="number" step=".1" min="1" placeholder="Optional"></label><label>Waist (cm)<input id="waist-input" type="number" step=".1" min="1" placeholder="Optional"></label><button id="save-measure" class="secondary">Save measurement</button></div>
+<div class="backup"><button id="export-data" class="secondary">Export backup</button><button id="import-data" class="secondary">Import backup</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
 <div class="section-head compact"><h3>Recent activity</h3><button id="clear-logs" class="text-button">Clear logs</button></div><div id="log-list" class="log-list"></div>
 </section>
 <section id="guide" class="panel">

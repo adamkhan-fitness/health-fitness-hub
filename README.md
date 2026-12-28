@@ -6,6 +6,7 @@ A mobile-first static fitness companion for a home-based, low-impact kettlebell 
 - Alternating full-body Workouts A and B
 - Exercise library with technique cues and video-search links
 - Session log and optional weight/waist entries
+- Export and import of logged data as a JSON backup file
 - Knee-conscious progression and safety guidance
 - Installable/offline-ready PWA shell
 

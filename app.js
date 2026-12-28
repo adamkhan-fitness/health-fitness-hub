@@ -58,6 +58,15 @@ $("#log-date").value=new Date().toISOString().slice(0,10);
 $("#log-form").addEventListener("submit",e=>{e.preventDefault();sessions.push({workout:$("#log-workout").value,date:$("#log-date").value,feel:$("#log-feel").value,notes:$("#log-notes").value});store.set("hf-sessions",sessions);$("#log-notes").value="";renderLogs();toast("Session saved on this device");});
 $("#save-measure").addEventListener("click",()=>{const w=$("#weight-input").value,wa=$("#waist-input").value;if(!w&&!wa){toast("Enter a weight or waist measurement");return;}measurements.push({date:new Date().toISOString().slice(0,10),weight:w||"",waist:wa||""});store.set("hf-measurements",measurements);$("#weight-input").value="";$("#waist-input").value="";toast("Measurement saved on this device");});
 $("#clear-logs").addEventListener("click",()=>{if(confirm("Clear all workout session logs from this browser?")){sessions=[];store.set("hf-sessions",sessions);renderLogs();toast("Logs cleared");}});
+$("#export-data").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({sessions,measurements},null,2)],{type:"application/json"}));a.download="fitness-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+$("#import-data").addEventListener("click",()=>$("#import-file").click());
+// Imported values reach innerHTML, so only known shapes get through.
+const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d),isText=v=>typeof v==="string";
+const validSession=s=>s&&["A","B"].includes(s.workout)&&isDate(s.date)&&["Good","Okay","Hard"].includes(s.feel)&&isText(s.notes);
+const validMeasurement=m=>m&&isDate(m.date)&&isText(m.weight)&&isText(m.waist);
+// Merge, never replace: importing an old backup must not delete newer entries.
+const merge=(have,add)=>{const seen=new Set(have.map(x=>JSON.stringify(x)));return have.concat(add.filter(x=>!seen.has(JSON.stringify(x))));};
+$("#import-file").addEventListener("change",async e=>{const file=e.target.files[0];e.target.value="";if(!file)return;let data;try{data=JSON.parse(await file.text());}catch{}if(!data||!Array.isArray(data.sessions)||!Array.isArray(data.measurements)||!data.sessions.every(validSession)||!data.measurements.every(validMeasurement)){toast("Not a valid backup file");return;}sessions=merge(sessions,data.sessions.map(({workout,date,feel,notes})=>({workout,date,feel,notes})));measurements=merge(measurements,data.measurements.map(({date,weight,waist})=>({date,weight,waist})));store.set("hf-sessions",sessions);store.set("hf-measurements",measurements);renderLogs();toast("Backup imported");});
 document.querySelectorAll(".start-session").forEach(b=>b.addEventListener("click",()=>{const key=b.dataset.workout;$("#log-workout").value=key.toUpperCase();document.querySelector('[data-tab="progress"]').click();$("#log-form").scrollIntoView({behavior:"smooth",block:"center"});}));
 renderLogs();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
