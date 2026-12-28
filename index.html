@@ -33,11 +33,11 @@
 <div class="workout-title"><div><span class="workout-label">SESSION 02</span><h3>Workout B</h3><p>Posterior chain · push · stability</p></div><span class="workout-icon alt">B</span></div>
 <div id="workout-b"></div><button class="primary start-session" data-workout="b">Start Workout B</button>
 </div>
-<div class="warmup"><strong>Before every session · 5–7 minutes</strong><p>Easy marching on the spot, shoulder circles, hip hinges without weight, gentle glute bridges and a few comfortable practice reps. Keep everything pain-free.</p></div>
+<div class="warmup"><strong>Before every session · 5–7 minutes</strong><p>Easy marching on the spot, shoulder circles, hip hinges without weight, gentle <button type="button" class="ex-link" data-ex="Glute bridge">glute bridges</button> and a few comfortable practice reps. Keep everything pain-free.</p></div>
 </section>
 <section id="library" class="panel">
 <div class="section-head"><div><div class="eyebrow">MOVE WELL</div><h2>Exercise library</h2></div></div>
-<p class="hint">Each exercise opens with an illustrated guide and technique steps. Tap the exercise name to hide the guide.</p><div id="library-list" class="library-list"></div>
+<p class="hint">Tap any exercise to see how to do it in 3 steps.</p><div id="library-list" class="library-list"></div>
 </section>
 <section id="progress" class="panel">
 <div class="section-head"><div><div class="eyebrow">SHOW UP, LOG IT</div><h2>Progress tracker</h2></div></div>
@@ -59,7 +59,7 @@
 <div class="guide-list">
 <article><span>01</span><div><h3>Leave reps in reserve</h3><p>Finish most sets feeling you could do another 2–3 clean reps. Never grind or sacrifice form.</p></div></article>
 <article><span>02</span><div><h3>Progress gradually</h3><p>First improve control and range, then add repetitions within the range. Once every set reaches the top comfortably, consider a harder variation or extra set.</p></div></article>
-<article><span>03</span><div><h3>Respect your knees</h3><p>Use a comfortable range. Skip chair sit-to-stands if they cause discomfort. Stop any movement that causes sharp, worsening or persistent pain.</p></div></article>
+<article><span>03</span><div><h3>Respect your knees</h3><p>Use a comfortable range. Skip <button type="button" class="ex-link" data-ex="Chair sit-to-stand">chair sit-to-stands</button> if they cause discomfort. Stop any movement that causes sharp, worsening or persistent pain.</p></div></article>
 <article><span>04</span><div><h3>Keep conditioning gentle</h3><p>Start with easy walking or low-impact marching for 10–20 minutes, building gradually as tolerated.</p></div></article>
 <article><span>05</span><div><h3>Eat to support the goal</h3><p>Prioritise protein at meals, plenty of vegetables, hydration and a sustainable calorie deficit. Choose halal foods that suit your routine.</p></div></article>
 </div>
@@ -67,6 +67,7 @@
 </section>
 <footer><span>HEALTH & FITNESS HUB</span><span>Consistency over perfection.</span></footer>
 </main>
+<dialog id="ex-dialog" aria-labelledby="ex-title"><div class="dialog-body"><form method="dialog"><button class="secondary">Close</button></form><h2 id="ex-title"></h2><p id="ex-note" class="hint"></p><ol id="ex-steps"></ol><p class="hint">Use a controlled pace and stop if you feel sharp or worsening pain.</p></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body></html>

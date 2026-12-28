@@ -4,7 +4,7 @@ A mobile-first static fitness companion for a home-based, low-impact kettlebell 
 
 ## Included
 - Alternating full-body Workouts A and B
-- Exercise library with technique cues and video-search links
+- Exercise library; click any exercise anywhere for a 3-step guide (photos from [free-exercise-db](https://github.com/yuhonas/free-exercise-db))
 - Session log and optional weight/waist entries
 - Export and import of logged data as a JSON backup file
 - Knee-conscious progression and safety guidance
